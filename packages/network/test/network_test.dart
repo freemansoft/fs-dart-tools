@@ -28,6 +28,7 @@ void main() async {
       const requestDomain = 'wrong.host.badssl.com';
 
       final url = Uri.https(requestDomain, '/');
+      // expectLater registers with the test, which waits for it to complete.
       // ignore: unawaited_futures
       expectLater(() => http.get(url), throwsException);
     });
@@ -40,6 +41,7 @@ void main() async {
       );
 
       final url = Uri.https(requestDomain, '/');
+      // expectLater registers with the test, which waits for it to complete.
       // ignore: unawaited_futures
       expectLater(() => http.get(url), throwsException);
     });

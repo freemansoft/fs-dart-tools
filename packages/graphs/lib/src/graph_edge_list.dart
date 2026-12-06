@@ -73,9 +73,10 @@ String _fixedWidthString(Object o, {int maxCellWidth = 10}) =>
     o.toString().padRight(maxCellWidth).substring(0, maxCellWidth);
 
 void _mergeDirectedEdges({
-  required Set<DirectedGraphEdge> existingEdges,
-  required Set<DirectedGraphEdge> newEdges,
+  required Set<DirectedGraphEdge<dynamic, dynamic>> existingEdges,
+  required Set<DirectedGraphEdge<dynamic, dynamic>> newEdges,
 }) {
+  // The literal keeps the add logic readable; a for loop would also work.
   // ignore: avoid_function_literals_in_foreach_calls
   newEdges.forEach((oneEdge) {
     if (!existingEdges.contains(oneEdge)) {
@@ -153,9 +154,10 @@ class UndirectedGraphEdgeList<N, T> {
 }
 
 void _mergeUndirectedEdges({
-  required Set<UndirectedGraphEdge> existingEdges,
-  required Set<UndirectedGraphEdge> newEdges,
+  required Set<UndirectedGraphEdge<dynamic, dynamic>> existingEdges,
+  required Set<UndirectedGraphEdge<dynamic, dynamic>> newEdges,
 }) {
+  // The literal keeps the add logic readable; a for loop would also work.
   // ignore: avoid_function_literals_in_foreach_calls
   newEdges.forEach((oneEdge) {
     if (!existingEdges.contains(oneEdge)) {

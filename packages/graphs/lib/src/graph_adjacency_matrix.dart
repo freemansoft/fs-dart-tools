@@ -57,7 +57,7 @@ class AdjacencyMatrix<N, T> {
   /// Returns the nodes on the _to_ side of an edge _from_ [aNode]
   /// This is essentially the `edges` function for a directed graph
   Iterable<N> nodesNextTo(N aNode) {
-    final rank = this.nodeMap[aNode];
+    final rank = nodeMap[aNode];
     // return nothing if the node isn't in the graph
     if (rank == null) {
       return Iterable<N>.empty();
@@ -82,7 +82,7 @@ class AdjacencyMatrix<N, T> {
   Iterable<N> nodesAdjacent(N aNode) {
     final forwardNodes = nodesNextTo(aNode);
 
-    final rank = this.nodeMap[aNode];
+    final rank = nodeMap[aNode];
     // return nothing if the node isn't in the graph
     if (rank == null) {
       return Iterable<N>.empty();
@@ -110,12 +110,12 @@ class AdjacencyMatrix<N, T> {
     N aNode,
     N bNode,
   ) {
-    if (!this.nodeMap.containsKey(aNode) || !this.nodeMap.containsKey(bNode)) {
+    if (!nodeMap.containsKey(aNode) || !nodeMap.containsKey(bNode)) {
       // return nothing if the node isn't in the graph
       return Iterable<T>.empty();
     }
-    final rankFrom = this.nodeMap[aNode]!;
-    final rankTo = this.nodeMap[bNode]!;
+    final rankFrom = nodeMap[aNode]!;
+    final rankTo = nodeMap[bNode]!;
 
     final forwardNodes = {
       edgeMatrix[_calculateLocationFromRank(
@@ -133,12 +133,12 @@ class AdjacencyMatrix<N, T> {
     N aNode,
     N bNode,
   ) {
-    if (!this.nodeMap.containsKey(aNode) || !this.nodeMap.containsKey(bNode)) {
+    if (!nodeMap.containsKey(aNode) || !nodeMap.containsKey(bNode)) {
       // return nothing if the node isn't in the graph
       return Iterable<T>.empty();
     }
-    final rankFrom = this.nodeMap[aNode]!;
-    final rankTo = this.nodeMap[bNode]!;
+    final rankFrom = nodeMap[aNode]!;
+    final rankTo = nodeMap[bNode]!;
 
     final forwardNodes = {
       edgeMatrix[_calculateLocationFromRank(
@@ -292,9 +292,9 @@ class MatrixEdgeDef<N, T> {
   final bool directed;
 }
 
-class InvalidMatrixEdgeDef<MatrixEdgeDef> implements Exception {
+class InvalidMatrixEdgeDef<E> implements Exception {
   InvalidMatrixEdgeDef(this.edge);
-  final MatrixEdgeDef edge;
+  final E edge;
 
   @override
   String toString() => 'A MatrixEdgeDef had a constraint violation $edge';
