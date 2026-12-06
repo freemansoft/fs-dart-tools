@@ -26,9 +26,12 @@ import 'package:fs_graphs/src/graph_node.dart';
 /// [N] is the [GraphNode] data type. [T] is the [GraphEdge] data type.
 /// This does NOT support orphan [GraphNode] with no edges.
 class DirectedGraphEdgeList<N, T> {
+  /// Creates the graph from an initial set of edges.
   DirectedGraphEdgeList(Set<DirectedGraphEdge<N, T>> newEdges) {
     _mergeDirectedEdges(existingEdges: edges, newEdges: newEdges);
   }
+
+  /// Every edge in the graph. Nodes exist only as the ends of these edges.
   final Set<DirectedGraphEdge<N, T>> edges = {};
 
   /// Adds edges to existing graph
@@ -73,18 +76,16 @@ String _fixedWidthString(Object o, {int maxCellWidth = 10}) =>
     o.toString().padRight(maxCellWidth).substring(0, maxCellWidth);
 
 void _mergeDirectedEdges({
-  required Set<DirectedGraphEdge> existingEdges,
-  required Set<DirectedGraphEdge> newEdges,
+  required Set<DirectedGraphEdge<dynamic, dynamic>> existingEdges,
+  required Set<DirectedGraphEdge<dynamic, dynamic>> newEdges,
 }) {
-  // ignore: avoid_function_literals_in_foreach_calls
-  newEdges.forEach((oneEdge) {
-    if (!existingEdges.contains(oneEdge)) {
-      existingEdges.add(oneEdge);
-    } else {
-      // Replaces the existing.
-      existingEdges.add(oneEdge);
-    }
-  });
+  // Set.add keeps the element already present when an equal one is added,
+  // so remove first to replace an edge's data with the new edge's data.
+  for (final oneEdge in newEdges) {
+    existingEdges
+      ..remove(oneEdge)
+      ..add(oneEdge);
+  }
 }
 
 /// A representation of an undirected graph.
@@ -101,9 +102,12 @@ void _mergeDirectedEdges({
 /// [N] is the [GraphNode] data type. [T] is the [GraphEdge] data type.
 /// This does NOT support orphan [GraphNode] with no edges.
 class UndirectedGraphEdgeList<N, T> {
+  /// Creates the graph from an initial set of edges.
   UndirectedGraphEdgeList(Set<UndirectedGraphEdge<N, T>> newEdges) {
     _mergeUndirectedEdges(existingEdges: edges, newEdges: newEdges);
   }
+
+  /// Every edge in the graph. Nodes exist only as the ends of these edges.
   final Set<UndirectedGraphEdge<N, T>> edges = {};
 
   /// Adds edges to existing graph
@@ -153,16 +157,14 @@ class UndirectedGraphEdgeList<N, T> {
 }
 
 void _mergeUndirectedEdges({
-  required Set<UndirectedGraphEdge> existingEdges,
-  required Set<UndirectedGraphEdge> newEdges,
+  required Set<UndirectedGraphEdge<dynamic, dynamic>> existingEdges,
+  required Set<UndirectedGraphEdge<dynamic, dynamic>> newEdges,
 }) {
-  // ignore: avoid_function_literals_in_foreach_calls
-  newEdges.forEach((oneEdge) {
-    if (!existingEdges.contains(oneEdge)) {
-      existingEdges.add(oneEdge);
-    } else {
-      // Replaces the existing.
-      existingEdges.add(oneEdge);
-    }
-  });
+  // Set.add keeps the element already present when an equal one is added,
+  // so remove first to replace an edge's data with the new edge's data.
+  for (final oneEdge in newEdges) {
+    existingEdges
+      ..remove(oneEdge)
+      ..add(oneEdge);
+  }
 }

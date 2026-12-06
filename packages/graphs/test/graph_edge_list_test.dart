@@ -1,4 +1,4 @@
-import 'package:fs_graphs/graphs.dart';
+import 'package:fs_graphs/fs_graphs.dart';
 
 import 'package:test/test.dart';
 
@@ -131,5 +131,24 @@ void main() {
         expect(edgesOfNodeA.length, 3);
       },
     );
+  });
+
+  group('mergeEdges', () {
+    const a = GraphNode<int>(id: 'a');
+    const b = GraphNode<int>(id: 'b');
+
+    test('replaces the data of a directed edge already present', () {
+      final graph = DirectedGraphEdgeList<int, int>({
+        DirectedGraphEdge(from: a, to: b, data: 1),
+      })..mergeEdges({DirectedGraphEdge(from: a, to: b, data: 2)});
+      expect(graph.edges.single.data, 2);
+    });
+
+    test('replaces the data of an undirected edge given in reverse', () {
+      final graph = UndirectedGraphEdgeList<int, int>({
+        UndirectedGraphEdge(from: a, to: b, data: 1),
+      })..mergeEdges({UndirectedGraphEdge(from: b, to: a, data: 2)});
+      expect(graph.edges.single.data, 2);
+    });
   });
 }

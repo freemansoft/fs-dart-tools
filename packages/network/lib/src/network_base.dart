@@ -8,6 +8,9 @@ import 'dart:io';
 /// Proxy only used for mobile devices. We assume browser is already configured.
 ///
 class DevelopmentHttpConfig extends HttpOverrides {
+  /// Accepts bad certificates from hosts ending in any of
+  /// [certExclusionDomains]. When [proxyPort] is given, Android emulators
+  /// and iOS simulators send requests through a proxy on that port.
   DevelopmentHttpConfig({
     required this.certExclusionDomains,
     this.iosProxyHost = '127.0.0.1',
@@ -42,7 +45,7 @@ class DevelopmentHttpConfig extends HttpOverrides {
         exclusion.findProxy = (url) => 'PROXY $androidProxyHost:$proxyPort';
       }
       if (Platform.isIOS) {
-        exclusion.findProxy = (url) => 'Proxy $iosProxyHost:$proxyPort';
+        exclusion.findProxy = (url) => 'PROXY $iosProxyHost:$proxyPort';
       }
     }
     return exclusion;

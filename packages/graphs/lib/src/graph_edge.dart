@@ -48,6 +48,7 @@ abstract class GraphEdge<N, T> {
 /// equals and hashcode are implemented taking into account direction
 @immutable
 class DirectedGraphEdge<N, T> extends GraphEdge<N, T> {
+  /// An edge pointing from [from] to [to], with optional [data].
   DirectedGraphEdge({required super.from, required super.to, super.data});
 
   /// Includes the data type [runtimeType] but not the data.
@@ -79,6 +80,8 @@ class DirectedGraphEdge<N, T> extends GraphEdge<N, T> {
 /// from and to are just names without directional meaning
 @immutable
 class UndirectedGraphEdge<N, T> extends GraphEdge<N, T> {
+  /// An edge joining [from] and [to] in both directions, with optional
+  /// [data]. Swapping [from] and [to] gives an equal edge.
   UndirectedGraphEdge({required super.from, required super.to, super.data});
 
   /// Includes the data type [runtimeType] but not the data.

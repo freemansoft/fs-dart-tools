@@ -2,6 +2,25 @@
 
 Graphs implemented in a way that works for <https://pub.dev/packages/graphs> hosted on [dart-lang-tools on GitHub](https://github.com/dart-lang/tools/tree/main/pkgs/graphs)
 
+## Usage
+
+Add the package from git, pinned to a commit:
+
+```yaml
+dependencies:
+  fs_graphs:
+    git:
+      url: https://github.com/freemansoft/fs-dart-tools.git
+      path: packages/graphs
+      ref: <commit-sha>
+```
+
+Then import everything from the package's barrel file:
+
+```dart
+import 'package:fs_graphs/fs_graphs.dart';
+```
+
 ## Graph Types
 
 ...for some definition of "implemented"
@@ -74,6 +93,52 @@ Relationships with type and possible metadata are stored in a table.  The table 
 #### Video
 
 A video walkthrough  [![Discussion of the graph implementations](https://img.youtube.com/vi/caaIZ3dpLxw/0.jpg)](https://www.youtube.com/watch?v=caaIZ3dpLxw)
+
+## Algorithms
+
+Like [package:graphs](https://pub.dev/packages/graphs), these take an `edges` function instead of a graph object. Anything that can list a node's neighbors can be searched: a grid, a puzzle state, or one of the graph types above. Use `package:graphs` itself for `topologicalSort`, `stronglyConnectedComponents` and `transitiveClosure`.
+
+| Function             | Use it for                                                         |
+| -------------------- | ------------------------------------------------------------------ |
+| `breadthFirstSearch` | Fewest steps when every move costs the same                        |
+| `dijkstra`           | Lowest total cost when moves cost different amounts                |
+| `aStar`              | Dijkstra guided by an estimate of the cost remaining               |
+| `longestSimplePath`  | Most expensive route that never revisits a node (brute force)      |
+| `contractGraph`      | Collapsing corridors into weighted edges before a longest path run |
+| `maximalCliques`     | Every group where all members connect to each other                |
+| `maximumClique`      | The largest such group                                             |
+
+Weighted searches use `(neighbor, cost)` records for edges. Costs are `int` and must not be negative.
+
+`breadthFirstSearch`, `dijkstra` and `aStar` return a `PathSearchResult`. It keeps every equally cheap route, so these all come from one search:
+
+* `distanceTo(node)` and `distances` for every finished node
+* `pathTo(node)` for one cheapest path, or `allPathsTo(node)` for all of them
+* `goals`, every goal tied for the lowest cost when an `isGoal` was given
+* `nodesOnShortestPaths()` for every node on any cheapest path to those goals
+
+Search nodes are often states rather than places. This finds the cheapest route through a maze where turning costs 1000 and stepping forward costs 1:
+
+```dart
+typedef State = (int row, int col, int facing);
+const directions = [(-1, 0), (0, 1), (1, 0), (0, -1)];
+
+final result = dijkstra<State>(
+  [(startRow, startCol, 1)],
+  (s) sync* {
+    final (row, col, facing) = s;
+    final (dr, dc) = directions[facing];
+    if (open.contains((row + dr, col + dc))) {
+      yield ((row + dr, col + dc, facing), 1);
+    }
+    yield ((row, col, (facing + 1) % 4), 1000);
+    yield ((row, col, (facing + 3) % 4), 1000);
+  },
+  isGoal: (s) => (s.$1, s.$2) == end,
+);
+print(result.goalDistance);
+print(result.nodesOnShortestPaths().map((s) => (s.$1, s.$2)).toSet().length);
+```
 
 ## Additional information
 
