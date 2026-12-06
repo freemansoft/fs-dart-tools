@@ -9,7 +9,12 @@
 //
 import 'package:collection/collection.dart';
 
-/// An immutable AdjacencyMatrix -- cannot be added too
+/// A graph stored as a square table of edges, one row and column per node.
+///
+/// The cell at row `from`, column `to` holds that edge's data, or `null` when
+/// there is no edge. Nodes and edges can be added later with [mergeEdges];
+/// nothing can be removed. Edges can be directed or undirected, and a node
+/// can be added with no edges at all.
 ///
 /// [N] is the Node Type - must implement equals and hash for identity
 ///
@@ -280,20 +285,34 @@ int _calculateLocationFromRank({
 /// * [edgeData] is required if [to] is provided
 ///
 class MatrixEdgeDef<N, T> {
+  /// Describes one edge, or one node with no edges when [to] is omitted.
   MatrixEdgeDef({
     required this.from,
     this.to,
     this.edgeData,
     this.directed = true,
   });
+
+  /// The node the edge starts from, or the orphan node being added.
   final N from;
+
+  /// The node the edge ends at. `null` adds [from] with no edges.
   final N? to;
+
+  /// Data stored in the matrix cell for this edge, such as a weight.
   final T? edgeData;
+
+  /// `false` also stores the edge from [to] back to [from].
   final bool directed;
 }
 
+/// Thrown when a [MatrixEdgeDef] has [MatrixEdgeDef.to] without
+/// [MatrixEdgeDef.edgeData], or the other way around.
 class InvalidMatrixEdgeDef<E> implements Exception {
+  /// Wraps the [edge] that broke the rule.
   InvalidMatrixEdgeDef(this.edge);
+
+  /// The edge definition that was rejected.
   final E edge;
 
   @override

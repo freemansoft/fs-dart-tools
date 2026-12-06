@@ -1,4 +1,4 @@
-import 'package:fs_graphs/graphs.dart';
+import 'package:fs_graphs/fs_graphs.dart';
 import 'package:test/test.dart';
 
 typedef Pos = (int, int);

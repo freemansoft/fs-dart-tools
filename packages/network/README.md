@@ -15,7 +15,10 @@ Other information _in the future_
 
 ```dart
     if (!kIsWeb && kDebugMode) {
-      HttpOverrides.global = DevelopmentHttpConfig(domains: ['mydomain.com'], proxyPort 8080);
+      HttpOverrides.global = DevelopmentHttpConfig(
+        certExclusionDomains: ['mydomain.com'],
+        proxyPort: 8080,
+      );
     }
 ```
 

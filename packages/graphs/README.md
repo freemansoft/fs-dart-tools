@@ -2,6 +2,25 @@
 
 Graphs implemented in a way that works for <https://pub.dev/packages/graphs> hosted on [dart-lang-tools on GitHub](https://github.com/dart-lang/tools/tree/main/pkgs/graphs)
 
+## Usage
+
+Add the package from git, pinned to a commit:
+
+```yaml
+dependencies:
+  fs_graphs:
+    git:
+      url: https://github.com/freemansoft/fs-dart-tools.git
+      path: packages/graphs
+      ref: <commit-sha>
+```
+
+Then import everything from the package's barrel file:
+
+```dart
+import 'package:fs_graphs/fs_graphs.dart';
+```
+
 ## Graph Types
 
 ...for some definition of "implemented"

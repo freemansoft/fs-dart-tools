@@ -2,7 +2,7 @@
 // Use of this source code is governed by an
 // MIT-style license that can be found in the LICENSE file.
 
-import 'package:fs_graphs/graphs.dart';
+import 'package:fs_graphs/fs_graphs.dart';
 import 'package:graphs/graphs.dart';
 
 /// Uses representation of a directed graph implemented as an edge list.

@@ -2,7 +2,11 @@
 // Use of this source code is governed by an
 // MIT-style license that can be found in the LICENSE file.
 //
-/// Graph implementations.
+/// Graph representations (adjacency list, adjacency matrix, edge list) and
+/// graph algorithms (breadth first search, Dijkstra, A*, longest path, graph
+/// contraction, cliques).
+///
+/// Import everything with `import 'package:fs_graphs/fs_graphs.dart';`.
 library;
 
 export 'src/cliques.dart';
