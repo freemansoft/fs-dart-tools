@@ -4,7 +4,7 @@
 //
 /// Graph representations (adjacency list, adjacency matrix, edge list) and
 /// graph algorithms (breadth first search, Dijkstra, A*, longest path, graph
-/// contraction, cliques).
+/// contraction, cliques, minimum cut).
 ///
 /// Import everything with `import 'package:fs_graphs/fs_graphs.dart';`.
 library;
@@ -16,4 +16,5 @@ export 'src/graph_edge.dart';
 export 'src/graph_edge_list.dart';
 export 'src/graph_node.dart';
 export 'src/longest_path.dart';
+export 'src/minimum_cut.dart';
 export 'src/path_search.dart';
