@@ -98,15 +98,17 @@ A video walkthrough  [![Discussion of the graph implementations](https://img.you
 
 Like [package:graphs](https://pub.dev/packages/graphs), these take an `edges` function instead of a graph object. Anything that can list a node's neighbors can be searched: a grid, a puzzle state, or one of the graph types above. Use `package:graphs` itself for `topologicalSort`, `stronglyConnectedComponents` and `transitiveClosure`.
 
-| Function             | Use it for                                                         |
-| -------------------- | ------------------------------------------------------------------ |
-| `breadthFirstSearch` | Fewest steps when every move costs the same                        |
-| `dijkstra`           | Lowest total cost when moves cost different amounts                |
-| `aStar`              | Dijkstra guided by an estimate of the cost remaining               |
-| `longestSimplePath`  | Most expensive route that never revisits a node (brute force)      |
-| `contractGraph`      | Collapsing corridors into weighted edges before a longest path run |
-| `maximalCliques`     | Every group where all members connect to each other                |
-| `maximumClique`      | The largest such group                                             |
+| Function               | Use it for                                                         |
+| ---------------------- | ------------------------------------------------------------------ |
+| `breadthFirstSearch`   | Fewest steps when every move costs the same                        |
+| `dijkstra`             | Lowest total cost when moves cost different amounts                |
+| `aStar`                | Dijkstra guided by an estimate of the cost remaining               |
+| `longestSimplePath`    | Most expensive route that never revisits a node (brute force)      |
+| `contractGraph`        | Collapsing corridors into weighted edges before a longest path run |
+| `maximalCliques`       | Every group where all members connect to each other                |
+| `maximumClique`        | The largest such group                                             |
+| `minimumCut`           | Cheapest set of weighted edges whose removal splits the graph      |
+| `minimumCutUnweighted` | Fewest edges whose removal splits the graph in two                 |
 
 Weighted searches use `(neighbor, cost)` records for edges. Costs are `int` and must not be negative.
 
@@ -150,7 +152,3 @@ print(result.nodesOnShortestPaths().map((s) => (s.$1, s.$2)).toSet().length);
 ### Dart references on algorithms
 
 * [Data Structures and Algorithms 5/5 by Al-Shahmeh](https://medium.com/@m.m.shahmeh/data-structures-algorithms-in-dart-5-5-660e0ef30a4d)
-
-### Algorithms I wish the Dart team would implement
-
-* [Stoer Wagner algorithm](https://en.wikipedia.org/wiki/Stoer%E2%80%93Wagner_algorithm)
