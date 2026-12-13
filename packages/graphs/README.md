@@ -96,7 +96,7 @@ A video walkthrough  [![Discussion of the graph implementations](https://img.you
 
 ## Algorithms
 
-Like [package:graphs](https://pub.dev/packages/graphs), these take an `edges` function instead of a graph object. Anything that can list a node's neighbors can be searched: a grid, a puzzle state, or one of the graph types above. Use `package:graphs` itself for `topologicalSort`, `stronglyConnectedComponents` and `transitiveClosure`.
+Like [package:graphs](https://pub.dev/packages/graphs), these take an `edges` function instead of a graph object. Anything that can list a node's neighbors can be searched: a grid, a puzzle state, or one of the graph types above. Use `package:graphs` itself for `topologicalSort`, `stronglyConnectedComponents` and `transitiveClosure`; `fs_graphs` does not depend on it, so add it to your own `pubspec.yaml`.
 
 | Function               | Use it for                                                         |
 | ---------------------- | ------------------------------------------------------------------ |

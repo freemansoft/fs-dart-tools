@@ -8,10 +8,10 @@ import 'dart:io';
 /// Proxy only used for mobile devices. We assume browser is already configured.
 ///
 class DevelopmentHttpConfig extends HttpOverrides {
-  /// Accepts bad certificates from hosts ending in any of
-  /// [certExclusionDomains]. When [proxyPort] is given, Android emulators
-  /// and iOS simulators send requests through a proxy on that port.
-  DevelopmentHttpConfig({
+  /// Accepts bad certificates from any of [certExclusionDomains] and their
+  /// subdomains. When [proxyPort] is given, Android emulators and iOS
+  /// simulators send requests through a proxy on that port.
+  new({
     required this.certExclusionDomains,
     this.iosProxyHost = '127.0.0.1',
     this.androidProxyHost = '10.0.2.2',
@@ -26,7 +26,10 @@ class DevelopmentHttpConfig extends HttpOverrides {
   /// Android has its own network
   String iosProxyHost;
 
-  /// list of domains we exclude from cert check
+  /// Domains whose certificates are not checked.
+  ///
+  /// `mydomain.com` covers `mydomain.com` and `api.mydomain.com`, but not
+  /// `notmydomain.com`. Matching ignores case.
   List<String> certExclusionDomains;
 
   /// proxyPort != null means setup the proxy if isAndroid or isIOS
@@ -38,7 +41,7 @@ class DevelopmentHttpConfig extends HttpOverrides {
 
     // ignore self signed certs in these domains
     exclusion.badCertificateCallback = (cert, host, port) =>
-        certExclusionDomains.any((element) => host.endsWith(element));
+        isExcludedHost(host);
 
     if (proxyPort != null) {
       if (Platform.isAndroid) {
@@ -49,5 +52,15 @@ class DevelopmentHttpConfig extends HttpOverrides {
       }
     }
     return exclusion;
+  }
+
+  /// Whether [host] is one of [certExclusionDomains] or a subdomain of one.
+  bool isExcludedHost(String host) {
+    final name = host.toLowerCase();
+    return certExclusionDomains.any((domain) {
+      final excluded = domain.toLowerCase();
+      return excluded.isNotEmpty &&
+          (name == excluded || name.endsWith('.$excluded'));
+    });
   }
 }

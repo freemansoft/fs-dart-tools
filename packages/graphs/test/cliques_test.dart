@@ -1,5 +1,26 @@
+import 'dart:math';
+
 import 'package:fs_graphs/fs_graphs.dart';
 import 'package:test/test.dart';
+
+/// Every maximal clique, found by checking every subset of nodes.
+List<Set<int>> bruteForceMaximalCliques(List<Set<int>> adjacent) {
+  final size = adjacent.length;
+  bool isClique(Set<int> nodes) =>
+      nodes.every((a) => nodes.every((b) => a == b || adjacent[a].contains(b)));
+  final cliques = <Set<int>>[];
+  for (var mask = 1; mask < 1 << size; mask++) {
+    final nodes = {
+      for (var i = 0; i < size; i++)
+        if (mask & (1 << i) != 0) i,
+    };
+    final canGrow = Iterable<int>.generate(size).any(
+      (i) => !nodes.contains(i) && isClique({...nodes, i}),
+    );
+    if (isClique(nodes) && !canGrow) cliques.add(nodes);
+  }
+  return cliques;
+}
 
 /// Builds a symmetric neighbor map from `a-b` pairs.
 Map<String, Set<String>> undirected(String pairs) {
@@ -45,6 +66,41 @@ void main() {
           {'x'},
         ],
       );
+    });
+
+    test('ignores self loops and neighbors outside the nodes', () {
+      final graph = undirected('a-a a-b b-outside');
+      final cliques = maximalCliques(['a', 'b'], (n) => graph[n]!);
+      expect(cliques, [
+        {'a', 'b'},
+      ]);
+    });
+
+    test('matches a brute force search on random graphs', () {
+      final random = Random(23);
+      for (var trial = 0; trial < 50; trial++) {
+        const size = 8;
+        final adjacent = List.generate(size, (_) => <int>{});
+        for (var i = 0; i < size; i++) {
+          for (var j = i + 1; j < size; j++) {
+            if (random.nextBool()) {
+              adjacent[i].add(j);
+              adjacent[j].add(i);
+            }
+          }
+        }
+        final nodes = List.generate(size, (i) => i);
+        final cliques = maximalCliques(nodes, (n) => adjacent[n]);
+        expect(
+          cliques,
+          unorderedEquals(bruteForceMaximalCliques(adjacent)),
+          reason: 'trial $trial',
+        );
+        expect(
+          maximumClique(nodes, (n) => adjacent[n]).length,
+          cliques.map((c) => c.length).reduce(max),
+        );
+      }
     });
   });
 

@@ -112,6 +112,39 @@ void main() {
       expect(minimumCut(['x', 'x'], (_) => <(String, int)>[]), isNull);
     });
 
+    test('matches a brute force search on random graphs', () {
+      final random = Random(25);
+      for (var trial = 0; trial < 50; trial++) {
+        const size = 7;
+        final triples = [
+          for (var i = 0; i < size; i++)
+            for (var j = i + 1; j < size; j++)
+              if (random.nextInt(3) > 0) (i, j, random.nextInt(5)),
+        ];
+        final graph = weighted(triples);
+        final nodes = List.generate(size, (i) => i);
+        final cut = minimumCut(nodes, (n) => graph[n] ?? const [])!;
+
+        int crossing(Set<int> side) => triples
+            .where((t) => side.contains(t.$1) != side.contains(t.$2))
+            .fold(0, (sum, t) => sum + t.$3);
+        // Node 0 on one side covers every split exactly once.
+        final bruteForce = [
+          for (var mask = 0; mask < (1 << (size - 1)) - 1; mask++)
+            crossing({
+              0,
+              for (var i = 1; i < size; i++)
+                if (mask & (1 << (i - 1)) != 0) i,
+            }),
+        ].reduce(min);
+
+        expect(cut.weight, bruteForce, reason: 'trial $trial');
+        expect(crossing(cut.side), cut.weight, reason: 'trial $trial');
+        expect(cut.side, isNotEmpty);
+        expect(cut.side.length, lessThan(size));
+      }
+    });
+
     test('rejects negative weights', () {
       final graph = weighted([('a', 'b', -1)]);
       expect(
@@ -149,13 +182,7 @@ void main() {
           (250, half + 250),
           (500, half + 500),
         ]);
-        final stopwatch = Stopwatch()..start();
         final cut = minimumCutUnweighted(graph.keys, (n) => graph[n]!)!;
-        stopwatch.stop();
-        print(
-          'minimumCut of ${graph.length} nodes took '
-          '${stopwatch.elapsedMilliseconds} ms',
-        );
 
         expect(cut.weight, 3);
         expect(cut.side.length, half);
@@ -163,9 +190,9 @@ void main() {
           cut.side.every((n) => n < half) || cut.side.every((n) => n >= half),
           isTrue,
         );
-        expect(stopwatch.elapsed, lessThan(const Duration(seconds: 20)));
       },
-      timeout: const Timeout(Duration(seconds: 60)),
+      // Takes about a second; a slow algorithm would take minutes.
+      timeout: const Timeout(Duration(seconds: 30)),
     );
   });
 }

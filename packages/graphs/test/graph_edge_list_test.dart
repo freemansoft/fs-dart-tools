@@ -1,154 +1,99 @@
 import 'package:fs_graphs/fs_graphs.dart';
-
 import 'package:test/test.dart';
 
 void main() {
-  group('Directed Graph Edge List', () {
-    test(
-      'Create a directed graph and merge additional',
-      () {
-        const nodeA = GraphNode(id: 'A', data: 1);
-        const nodeB = GraphNode(id: 'B', data: 2);
-        const nodeC = GraphNode(id: 'C', data: 3);
-        const nodeD = GraphNode(id: 'D', data: 4);
-        final graph = DirectedGraphEdgeList({
-          DirectedGraphEdge(from: nodeA, to: nodeC, data: ''),
-          DirectedGraphEdge(from: nodeB, to: nodeC, data: ''),
-          DirectedGraphEdge(from: nodeC, to: nodeA, data: ''),
-          DirectedGraphEdge(from: nodeC, to: nodeB, data: ''),
-          DirectedGraphEdge(from: nodeC, to: nodeD, data: ''),
-        });
+  const a = GraphNode<int>(id: 'a');
+  const b = GraphNode<int>(id: 'b');
+  const c = GraphNode<int>(id: 'c');
+  const missing = GraphNode<int>(id: 'missing');
 
-        final Iterable<GraphNode<int>> nextToNodeD = graph.nodesNextTo(nodeD);
-        // final Iterable<GraphNode<int>> adjacentNodeD =
-        //     graph..nodesAdjacent(nodeD);
-        final Iterable<GraphNode<int>> nextToNodeC = graph.nodesNextTo(nodeC);
-        // final Iterable<GraphNode<int>> adjacentNodeC =
-        //     graph.nodesAdjacent(nodeC);
-
-        // should check the values
-        expect(nextToNodeD.length, 0);
-        // expect(adjacentNodeD.length, 1);
-        expect(nextToNodeC.length, 3);
-        // expect(adjacentNodeC.length, 3);
-
-        const nodeZZ = GraphNode(id: 'zz', data: 99);
-        graph.mergeEdges({
-          DirectedGraphEdge(from: nodeZZ, to: nodeD, data: ''),
-        });
-        final Iterable<GraphNode<int>> nextToNodeDAfter =
-            graph.nodesNextTo(nodeD);
-        // final Iterable<GraphNode<int>> adjacentNodeDAfter =
-        //     graph.nodesAdjacent(nodeD);
-
-        expect(nextToNodeDAfter.length, 0);
-        // expect(adjacentNodeDAfter.length, 2);
-      },
-    );
-
-    test(
-      'Multiple directed edges of different types same nodes',
-      () {
-        const nodeA = GraphNode(id: 'A', data: 1);
-        const nodeB = GraphNode(id: 'B', data: 2);
-        const nodeC = GraphNode(id: 'C', data: 3);
-        final graph = DirectedGraphEdgeList({
-          DirectedGraphEdge(from: nodeA, to: nodeC, data: ''),
-          DirectedGraphEdge(from: nodeA, to: nodeC, data: 5),
-          DirectedGraphEdge(from: nodeA, to: nodeB, data: ''),
-        });
-
-        final Iterable<GraphNode<int>> nextToNodeA = graph.nodesNextTo(nodeA);
-        final Iterable<DirectedGraphEdge<int, Object>> edgesOfNodeA =
-            graph.edgesNextTo(nodeA);
-
-        // should check the values
-        expect(nextToNodeA.length, 2);
-        expect(edgesOfNodeA.length, 3);
-      },
-    );
-
-    test(
-      'Create a undirected graph and merge additional',
-      () {
-        const nodeA = GraphNode(id: 'A', data: 1);
-        const nodeB = GraphNode(id: 'B', data: 2);
-        const nodeC = GraphNode(id: 'C', data: 3);
-        const nodeD = GraphNode(id: 'D', data: 4);
-        final graph = UndirectedGraphEdgeList({
-          UndirectedGraphEdge(from: nodeA, to: nodeC, data: ''),
-          UndirectedGraphEdge(from: nodeB, to: nodeC, data: ''),
-          UndirectedGraphEdge(from: nodeC, to: nodeA, data: ''),
-          UndirectedGraphEdge(from: nodeC, to: nodeB, data: ''),
-          UndirectedGraphEdge(from: nodeC, to: nodeD, data: ''),
-        });
-
-        //final Iterable<GraphNode<int>> nextToNodeD = graph.nodesNextTo(nodeD);
-        final Iterable<GraphNode<int>> adjacentNodeD =
-            graph.nodesAdjacent(nodeD);
-        //final Iterable<GraphNode<int>> nextToNodeC = graph.nodesNextTo(nodeC);
-        final Iterable<GraphNode<int>> adjacentNodeC =
-            graph.nodesAdjacent(nodeC);
-
-        // should check the values
-        // expect(nextToNodeD.length, 0);
-        expect(adjacentNodeD.length, 1);
-        // expect(nextToNodeC.length, 3);
-        expect(adjacentNodeC.length, 3);
-
-        const nodeZZ = GraphNode(id: 'zz', data: 99);
-        graph.mergeEdges({
-          UndirectedGraphEdge(from: nodeZZ, to: nodeD, data: ''),
-        });
-        // final Iterable<GraphNode<int>> nextToNodeDAfter =
-        //     graph.nodesNextTo(nodeD);
-        final Iterable<GraphNode<int>> adjacentNodeDAfter =
-            graph.nodesAdjacent(nodeD);
-
-        // expect(nextToNodeDAfter.length, 0);
-        expect(adjacentNodeDAfter.length, 2);
-      },
-    );
-
-    test(
-      'Multiple undirected edges of different types same nodes',
-      () {
-        const nodeA = GraphNode(id: 'A', data: 1);
-        const nodeB = GraphNode(id: 'B', data: 2);
-        const nodeC = GraphNode(id: 'C', data: 3);
-        final graph = UndirectedGraphEdgeList({
-          UndirectedGraphEdge(from: nodeA, to: nodeC, data: ''),
-          UndirectedGraphEdge(from: nodeA, to: nodeC, data: 5),
-          UndirectedGraphEdge(from: nodeA, to: nodeB, data: ''),
-        });
-
-        final Iterable<GraphNode<int>> nextToNodeA = graph.nodesAdjacent(nodeA);
-        final Iterable<UndirectedGraphEdge<int, Object>> edgesOfNodeA =
-            graph.edgesAdjacent(nodeA);
-
-        // should check the values
-        expect(nextToNodeA.length, 2);
-        expect(edgesOfNodeA.length, 3);
-      },
-    );
-  });
-
-  group('mergeEdges', () {
-    const a = GraphNode<int>(id: 'a');
-    const b = GraphNode<int>(id: 'b');
-
-    test('replaces the data of a directed edge already present', () {
-      final graph = DirectedGraphEdgeList<int, int>({
-        DirectedGraphEdge(from: a, to: b, data: 1),
-      })..mergeEdges({DirectedGraphEdge(from: a, to: b, data: 2)});
-      expect(graph.edges.single.data, 2);
+  group('DirectedGraphEdgeList', () {
+    // a -> b (1), a -> c (2), b -> a (3)
+    DirectedGraphEdgeList<int, int> build() => DirectedGraphEdgeList({
+      DirectedGraphEdge(from: a, to: b, data: 1),
+      DirectedGraphEdge(from: a, to: c, data: 2),
+      DirectedGraphEdge(from: b, to: a, data: 3),
     });
 
-    test('replaces the data of an undirected edge given in reverse', () {
+    test('nodesNextTo and edgesNextTo follow edges forward only', () {
+      final graph = build();
+      expect(graph.nodesNextTo(a), unorderedEquals([b, c]));
+      expect(graph.nodesNextTo(c), isEmpty);
+      expect(graph.edgesNextTo(a).map((e) => e.data), unorderedEquals([1, 2]));
+      expect(graph.edgesNextTo(missing), isEmpty);
+    });
+
+    test('edgesTo returns only edges in that direction', () {
+      final graph = build();
+      expect(graph.edgesTo(a, b).map((e) => e.data), [1]);
+      expect(graph.edgesTo(b, a).map((e) => e.data), [3]);
+      expect(graph.edgesTo(c, a), isEmpty);
+    });
+
+    test('keeps edges between the same nodes with different data types', () {
+      final graph = DirectedGraphEdgeList<int, Object>({
+        DirectedGraphEdge<int, String>(from: a, to: b, data: 'x'),
+        DirectedGraphEdge<int, int>(from: a, to: b, data: 5),
+      });
+      expect(graph.edgesTo(a, b), hasLength(2));
+      expect(graph.nodesNextTo(a), [b]);
+    });
+
+    test('mergeEdges adds new edges and replaces existing data', () {
+      final graph = build()
+        ..mergeEdges({
+          DirectedGraphEdge(from: a, to: b, data: 10),
+          DirectedGraphEdge(from: c, to: b, data: 4),
+        });
+      expect(graph.edges, hasLength(4));
+      expect(graph.edgesTo(a, b).single.data, 10);
+      expect(graph.nodesNextTo(c), [b]);
+    });
+  });
+
+  group('UndirectedGraphEdgeList', () {
+    // a - b (1), a - c (2)
+    UndirectedGraphEdgeList<int, int> build() => UndirectedGraphEdgeList({
+      UndirectedGraphEdge(from: a, to: b, data: 1),
+      UndirectedGraphEdge(from: c, to: a, data: 2),
+    });
+
+    test('an edge given twice in opposite directions is stored once', () {
       final graph = UndirectedGraphEdgeList<int, int>({
         UndirectedGraphEdge(from: a, to: b, data: 1),
-      })..mergeEdges({UndirectedGraphEdge(from: b, to: a, data: 2)});
-      expect(graph.edges.single.data, 2);
+        UndirectedGraphEdge(from: b, to: a, data: 1),
+      });
+      expect(graph.edges, hasLength(1));
+    });
+
+    test('nodesAdjacent and edgesAdjacent see edges from either end', () {
+      final graph = build();
+      expect(graph.nodesAdjacent(a), unorderedEquals([b, c]));
+      expect(graph.nodesAdjacent(b), [a]);
+      expect(
+        graph.edgesAdjacent(a).map((e) => e.data),
+        unorderedEquals([1, 2]),
+      );
+      expect(graph.nodesAdjacent(missing), isEmpty);
+    });
+
+    test('edgesBetween finds an edge whichever end is given first', () {
+      final graph = build();
+      expect(graph.edgesBetween(a, b).map((e) => e.data), [1]);
+      expect(graph.edgesBetween(b, a).map((e) => e.data), [1]);
+      expect(graph.edgesBetween(b, c), isEmpty);
+    });
+
+    test('mergeEdges replaces the data of an edge given in reverse', () {
+      final graph = build()
+        ..mergeEdges({UndirectedGraphEdge(from: b, to: a, data: 10)});
+      expect(graph.edges, hasLength(2));
+      expect(graph.edgesBetween(a, b).single.data, 10);
+    });
+
+    test('works as the edges function for a search', () {
+      final result = breadthFirstSearch([b], build().nodesAdjacent);
+      expect(result.pathTo(c), [b, a, c]);
     });
   });
 }

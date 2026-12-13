@@ -1,47 +1,52 @@
 import 'package:fs_graphs/fs_graphs.dart';
-
 import 'package:test/test.dart';
 
 void main() {
-  group('Directed Graph Adjacency List', () {
-    test(
-      'Create a directed graph and merge additional',
-      () {
-        const nodeA = GraphNode(id: 'A', data: 1);
-        const nodeB = GraphNode(id: 'B', data: 2);
-        const nodeC = GraphNode(id: 'C', data: 3);
-        const nodeD = GraphNode(id: 'D', data: 4);
-        final graph = DirectedGraphAdjacencyList({
-          nodeA: {nodeC},
-          nodeB: {nodeC},
-          nodeC: {nodeA, nodeB, nodeD},
+  group('DirectedGraphAdjacencyList', () {
+    // a -> c, b -> c, c -> a, c -> d
+    DirectedGraphAdjacencyList<String> build() => DirectedGraphAdjacencyList({
+      'a': {'c'},
+      'b': {'c'},
+      'c': {'a', 'd'},
+    });
+
+    test('nodesNextTo follows edges forward only', () {
+      final graph = build();
+      expect(graph.nodesNextTo('c'), unorderedEquals(['a', 'd']));
+      expect(graph.nodesNextTo('d'), isEmpty);
+      expect(graph.nodesNextTo('missing'), isEmpty);
+    });
+
+    test('nodesAdjacent follows edges both ways', () {
+      final graph = build();
+      expect(graph.nodesAdjacent('c'), unorderedEquals(['a', 'b', 'd']));
+      expect(graph.nodesAdjacent('d'), ['c']);
+      expect(graph.nodesAdjacent('missing'), isEmpty);
+    });
+
+    test("mergeEdges adds new nodes and replaces a node's edges", () {
+      final graph = build()
+        ..mergeEdges({
+          'z': {'d'},
+          'c': {'b'},
         });
+      expect(graph.nodesNextTo('z'), ['d']);
+      expect(graph.nodesNextTo('c'), ['b']);
+      expect(graph.nodesAdjacent('d'), ['z']);
+    });
 
-        final Iterable<GraphNode<int>> nextToNodeD = graph.nodesNextTo(nodeD);
-        final Iterable<GraphNode<int>> adjacentNodeD =
-            graph.nodesAdjacent(nodeD);
-        final Iterable<GraphNode<int>> nextToNodeC = graph.nodesNextTo(nodeC);
-        final Iterable<GraphNode<int>> adjacentNodeC =
-            graph.nodesAdjacent(nodeC);
+    test('later changes to the source map do not change the graph', () {
+      final source = {
+        'a': {'b'},
+      };
+      final graph = DirectedGraphAdjacencyList(source);
+      source['x'] = {'a'};
+      expect(graph.nodesAdjacent('a'), ['b']);
+    });
 
-        // should check the values
-        expect(nextToNodeD.length, 0);
-        expect(adjacentNodeD.length, 1);
-        expect(nextToNodeC.length, 3);
-        expect(adjacentNodeC.length, 3);
-
-        const nodeZZ = GraphNode(id: 'zz', data: 99);
-        graph.mergeEdges({
-          nodeZZ: {nodeD},
-        });
-        final Iterable<GraphNode<int>> nextToNodeDAfter =
-            graph.nodesNextTo(nodeD);
-        final Iterable<GraphNode<int>> adjacentNodeDAfter =
-            graph.nodesAdjacent(nodeD);
-
-        expect(nextToNodeDAfter.length, 0);
-        expect(adjacentNodeDAfter.length, 2);
-      },
-    );
+    test('works as the edges function for a search', () {
+      final result = breadthFirstSearch(['b'], build().nodesNextTo);
+      expect(result.pathTo('d'), ['b', 'c', 'd']);
+    });
   });
 }

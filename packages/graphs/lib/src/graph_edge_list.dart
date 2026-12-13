@@ -27,7 +27,7 @@ import 'package:fs_graphs/src/graph_node.dart';
 /// This does NOT support orphan [GraphNode] with no edges.
 class DirectedGraphEdgeList<N, T> {
   /// Creates the graph from an initial set of edges.
-  DirectedGraphEdgeList(Set<DirectedGraphEdge<N, T>> newEdges) {
+  new(Set<DirectedGraphEdge<N, T>> newEdges) {
     _mergeDirectedEdges(existingEdges: edges, newEdges: newEdges);
   }
 
@@ -103,7 +103,7 @@ void _mergeDirectedEdges({
 /// This does NOT support orphan [GraphNode] with no edges.
 class UndirectedGraphEdgeList<N, T> {
   /// Creates the graph from an initial set of edges.
-  UndirectedGraphEdgeList(Set<UndirectedGraphEdge<N, T>> newEdges) {
+  new(Set<UndirectedGraphEdge<N, T>> newEdges) {
     _mergeUndirectedEdges(existingEdges: edges, newEdges: newEdges);
   }
 
@@ -145,7 +145,7 @@ class UndirectedGraphEdgeList<N, T> {
       edges
           .map(
             (e) => (e.from == aNode && e.to == bNode) ||
-                    e.from == aNode && e.to == bNode
+                    (e.from == bNode && e.to == aNode)
                 ? e
                 : null,
           )
