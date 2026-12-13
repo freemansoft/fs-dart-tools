@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'package:fs_graphs/fs_graphs.dart';
 import 'package:test/test.dart';
 
@@ -167,6 +169,22 @@ void main() {
       expect(result.pathTo('B'), ['B']);
     });
 
+    test('allPathsTo does not loop around zero cost cycles', () {
+      // s -> a costs 1; a and b reach each other for free.
+      const graph = {
+        's': [('a', 1)],
+        'a': [('b', 0)],
+        'b': [('a', 0)],
+      };
+      final result = dijkstra(['s'], (n) => graph[n] ?? const []);
+      expect(result.allPathsTo('b'), [
+        ['s', 'a', 'b'],
+      ]);
+      expect(result.allPathsTo('s'), [
+        ['s'],
+      ]);
+    });
+
     test('respects maxDistance', () {
       final result = dijkstra(
         [0],
@@ -174,6 +192,50 @@ void main() {
         maxDistance: 7,
       );
       expect(result.distances.keys, unorderedEquals([0, 1, 2]));
+    });
+
+    test('matches Bellman-Ford on random graphs', () {
+      final random = Random(16);
+      for (var trial = 0; trial < 50; trial++) {
+        const size = 10;
+        final graph = {
+          for (var i = 0; i < size; i++)
+            i: [
+              for (var j = 0; j < size; j++)
+                if (i != j && random.nextInt(4) == 0) (j, random.nextInt(6)),
+            ],
+        };
+        final result = dijkstra([0], (n) => graph[n]!);
+
+        // Bellman-Ford: relax every edge size - 1 times.
+        final expected = <int, int>{0: 0};
+        for (var round = 1; round < size; round++) {
+          for (final MapEntry(key: from, value: out) in graph.entries) {
+            final base = expected[from];
+            if (base == null) continue;
+            for (final (to, cost) in out) {
+              if (expected[to] == null || base + cost < expected[to]!) {
+                expected[to] = base + cost;
+              }
+            }
+          }
+        }
+
+        expect(result.distances, expected, reason: 'trial $trial');
+        // Every reported path really costs the reported distance.
+        for (final node in expected.keys) {
+          for (final path in result.allPathsTo(node)) {
+            var cost = 0;
+            for (var i = 1; i < path.length; i++) {
+              cost += graph[path[i - 1]]!
+                  .where((e) => e.$1 == path[i])
+                  .map((e) => e.$2)
+                  .reduce(min);
+            }
+            expect(cost, expected[node], reason: 'trial $trial path $path');
+          }
+        }
+      }
     });
 
     test('solves the 2024 day 16 reindeer maze example', () {

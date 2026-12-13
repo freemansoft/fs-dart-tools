@@ -36,6 +36,12 @@ void main() {
     test('returns null when the goal cannot be reached', () {
       expect(longestSimplePath('D', edges, isGoal: (n) => n == 'A'), isNull);
     });
+
+    test('stops at the start when the start is a goal', () {
+      final result = longestSimplePath('A', edges, isGoal: (n) => n == 'A');
+      expect(result!.cost, 0);
+      expect(result.path, ['A']);
+    });
   });
 
   group('contractGraph', () {
@@ -67,6 +73,26 @@ void main() {
         isGoal: (n) => n == 6,
       );
       expect(longest!.cost, 4);
+    });
+
+    test('keeps the cheaper of two corridors between kept nodes', () {
+      // 'a' to 'b' directly through 'x' costs 2, around through 'y' and 'z'
+      // costs 3. Reaching 'x' again by a longer route must not win.
+      const neighbors = {
+        'a': ['x', 'y'],
+        'x': ['a', 'b'],
+        'y': ['a', 'z'],
+        'z': ['y', 'b'],
+        'b': ['x', 'z'],
+      };
+      final contracted = contractGraph(
+        ['a', 'b'],
+        (n) => neighbors[n]!.map((m) => (m, 1)),
+      );
+      expect(contracted, {
+        'a': {'b': 2},
+        'b': {'a': 2},
+      });
     });
   });
 }

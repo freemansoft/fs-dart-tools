@@ -198,24 +198,27 @@ List<T?> _mergeEdges<N, T>({
   required Map<int, N> indexToNode,
   required List<T?> existingEdges,
 }) {
+  // Validate everything before changing anything, so a rejected merge
+  // leaves the graph as it was.
+  for (final e in edges) {
+    if ((e.to == null) != (e.edgeData == null)) {
+      throw InvalidMatrixEdgeDef(e);
+    }
+  }
+
   final oldNumNodes = nodeToIndex.length;
 
-  // Find all the nodes in all the edges
-  // Use a set to dedupe
-  // Create a map from the Node to its position
-  // Do NOT replace existing node with a new one because will change the index.
-  final newNodeToIndexEntries = edges
+  // Give each node not already in the graph the next free index.
+  // Do NOT replace an existing node because that would change its index.
+  final newNodes = edges
       .map((e) => [e.from, e.to])
       .flattened
       .whereType<N>()
-      .toSet()
-      .mapIndexed(
-        (index, node) => nodeToIndex.containsKey(node)
-            ? null
-            : MapEntry(node, index + oldNumNodes),
-      )
-      .nonNulls;
-  nodeToIndex.addEntries(newNodeToIndexEntries);
+      .where((node) => !nodeToIndex.containsKey(node))
+      .toSet();
+  nodeToIndex.addEntries(
+    newNodes.mapIndexed((index, node) => MapEntry(node, oldNumNodes + index)),
+  );
   // rankMap is nodeMap inverted
   indexToNode.clear();
   indexToNode
@@ -243,10 +246,6 @@ List<T?> _mergeEdges<N, T>({
   // ignore: avoid_function_literals_in_foreach_calls
   edges.forEach(
     (e) {
-      if ((e.to == null && e.edgeData != null) ||
-          (e.to != null && e.edgeData == null)) {
-        throw InvalidMatrixEdgeDef(e);
-      }
       if (e.to != null) {
         edgeMatrix[_calculateLocationFromRank(
           fromRank: nodeToIndex[e.from]!,

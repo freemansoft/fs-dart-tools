@@ -80,18 +80,23 @@ class PathSearchResult<T extends Object> {
     return reversed.reversed.toList();
   }
 
-  /// Every cheapest path from a start node to [target].
+  /// Every cheapest path from a start node to [target] that visits no node
+  /// twice.
   ///
-  /// The number of paths can grow exponentially, so prefer
-  /// [nodesOnShortestPaths] when only the set of nodes matters.
-  Iterable<List<T>> allPathsTo(T target) sync* {
+  /// Edges that cost 0 can form loops that keep the cost the same; those
+  /// loops are never followed. The number of paths can grow exponentially,
+  /// so prefer [nodesOnShortestPaths] when only the set of nodes matters.
+  Iterable<List<T>> allPathsTo(T target) => _simplePathsTo(target, {target});
+
+  Iterable<List<T>> _simplePathsTo(T target, Set<T> onPath) sync* {
     if (!reached(target)) return;
     if (starts.contains(target)) {
       yield [target];
       return;
     }
     for (final previous in _predecessors[target] ?? <T>{}) {
-      for (final path in allPathsTo(previous)) {
+      if (onPath.contains(previous)) continue;
+      for (final path in _simplePathsTo(previous, {...onPath, previous})) {
         yield [...path, target];
       }
     }

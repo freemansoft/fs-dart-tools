@@ -145,7 +145,7 @@ class UndirectedGraphEdgeList<N, T> {
       edges
           .map(
             (e) => (e.from == aNode && e.to == bNode) ||
-                    e.from == aNode && e.to == bNode
+                    (e.from == bNode && e.to == aNode)
                 ? e
                 : null,
           )

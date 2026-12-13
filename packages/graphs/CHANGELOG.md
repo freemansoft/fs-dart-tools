@@ -8,6 +8,14 @@
 - **Breaking:** `package:graphs` is now only a dev dependency, used by the
   examples. Nothing in the library imports it, so add it to your own
   `pubspec.yaml` if you use its algorithms.
+- Fix `AdjacencyMatrix.mergeEdges` crashing with a `RangeError` when new
+  nodes are merged together with nodes already in the graph.
+- Fix `AdjacencyMatrix` keeping the nodes of a rejected `MatrixEdgeDef`,
+  which left the graph unusable. Definitions are now checked first.
+- Fix `UndirectedGraphEdgeList.edgesBetween` missing an edge when its ends
+  are given in the opposite order to how it was stored.
+- Fix `PathSearchResult.allPathsTo` recursing forever when zero cost edges
+  form a loop. It now returns only paths that visit no node twice.
 
 ## 1.1.0
 
