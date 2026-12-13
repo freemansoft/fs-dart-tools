@@ -22,7 +22,7 @@ abstract class GraphEdge<N, T> {
   /// [to] end of an edge if directed.  Just an end if undirected.
   ///
   /// [data] data or metadata about the edge.  Ex: edge weight
-  GraphEdge({required this.from, required this.to, this.data});
+  new({required this.from, required this.to, this.data});
 
   /// The _from_ part of a directed edge or just an end of an edge if undirected
   final GraphNode<N> from;
@@ -49,7 +49,7 @@ abstract class GraphEdge<N, T> {
 @immutable
 class DirectedGraphEdge<N, T> extends GraphEdge<N, T> {
   /// An edge pointing from [from] to [to], with optional [data].
-  DirectedGraphEdge({required super.from, required super.to, super.data});
+  new({required super.from, required super.to, super.data});
 
   /// Includes the data type [runtimeType] but not the data.
   /// Two edges between the same nodes of the same type represent the same edge
@@ -82,7 +82,7 @@ class DirectedGraphEdge<N, T> extends GraphEdge<N, T> {
 class UndirectedGraphEdge<N, T> extends GraphEdge<N, T> {
   /// An edge joining [from] and [to] in both directions, with optional
   /// [data]. Swapping [from] and [to] gives an equal edge.
-  UndirectedGraphEdge({required super.from, required super.to, super.data});
+  new({required super.from, required super.to, super.data});
 
   /// Includes the data type [runtimeType] but not the data.
   /// Two edges between the same nodes of the same type represent the same edge

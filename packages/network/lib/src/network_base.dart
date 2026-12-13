@@ -11,7 +11,7 @@ class DevelopmentHttpConfig extends HttpOverrides {
   /// Accepts bad certificates from hosts ending in any of
   /// [certExclusionDomains]. When [proxyPort] is given, Android emulators
   /// and iOS simulators send requests through a proxy on that port.
-  DevelopmentHttpConfig({
+  new({
     required this.certExclusionDomains,
     this.iosProxyHost = '127.0.0.1',
     this.androidProxyHost = '10.0.2.2',

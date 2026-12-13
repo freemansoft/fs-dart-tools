@@ -23,7 +23,7 @@
 /// [T] is the Node type
 class DirectedGraphAdjacencyList<T> {
   /// Shallow copies the past in collection
-  DirectedGraphAdjacencyList(Map<T, Set<T>> initialEdges) {
+  new(Map<T, Set<T>> initialEdges) {
     _mergeEdges(initialEdges, nodesAndEdges);
   }
 

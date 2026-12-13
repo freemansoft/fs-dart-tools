@@ -12,7 +12,7 @@ import 'package:meta/meta.dart';
 @immutable
 class GraphNode<T> {
   /// A node identified by [id], carrying optional [data].
-  const GraphNode({required this.id, this.data});
+  const new({required this.id, this.data});
 
   /// Identifies the node. Two nodes with the same id are equal, whatever
   /// their [data].

@@ -24,7 +24,7 @@ typedef WeightedEdges<T> = Iterable<(T, int)> Function(T node);
 /// [predecessorsOf]. That supports questions like "how many tiles are on any
 /// best path" without running the search again.
 class PathSearchResult<T extends Object> {
-  PathSearchResult._(
+  new _(
     this.starts,
     this._settled,
     this._predecessors,

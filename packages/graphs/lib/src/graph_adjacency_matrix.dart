@@ -25,7 +25,7 @@ class AdjacencyMatrix<N, T> {
   /// Using [MatrixEdgeDef] because it gives us the three parts we need
   /// 'from', 'to' and 'edge' data in a single object.
   ///
-  AdjacencyMatrix(
+  new(
     Set<MatrixEdgeDef<N, T>> edges,
   ) {
     edgeMatrix = _mergeEdges<N, T>(
@@ -286,7 +286,7 @@ int _calculateLocationFromRank({
 ///
 class MatrixEdgeDef<N, T> {
   /// Describes one edge, or one node with no edges when [to] is omitted.
-  MatrixEdgeDef({
+  new({
     required this.from,
     this.to,
     this.edgeData,
@@ -310,7 +310,7 @@ class MatrixEdgeDef<N, T> {
 /// [MatrixEdgeDef.edgeData], or the other way around.
 class InvalidMatrixEdgeDef<E> implements Exception {
   /// Wraps the [edge] that broke the rule.
-  InvalidMatrixEdgeDef(this.edge);
+  new(this.edge);
 
   /// The edge definition that was rejected.
   final E edge;
