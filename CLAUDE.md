@@ -24,6 +24,9 @@ fvm dart test
 ## Conventions
 
 - Lints come from `very_good_analysis`; `fvm dart analyze` must report no issues.
+  CI (`.github/workflows/ci.yml`) runs `dart analyze --fatal-infos` and `dart test`
+  for every package, using the Flutter version from `.fvmrc`. Add new packages
+  to its matrix.
 - Every public API is documented (`public_member_api_docs` is on in `graphs`).
 - `pubspec.lock` is not committed for these library packages.
 - Record user-visible changes in the package's `CHANGELOG.md`, and bump the package
