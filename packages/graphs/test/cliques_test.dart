@@ -14,9 +14,8 @@ List<Set<int>> bruteForceMaximalCliques(List<Set<int>> adjacent) {
       for (var i = 0; i < size; i++)
         if (mask & (1 << i) != 0) i,
     };
-    final canGrow = Iterable<int>.generate(size).any(
-      (i) => !nodes.contains(i) && isClique({...nodes, i}),
-    );
+    final canGrow = Iterable<int>.generate(size)
+        .any((i) => !nodes.contains(i) && isClique({...nodes, i}));
     if (isClique(nodes) && !canGrow) cliques.add(nodes);
   }
   return cliques;
@@ -60,12 +59,9 @@ void main() {
     });
 
     test('reports a node with no neighbors as its own clique', () {
-      expect(
-        maximalCliques(['x'], (_) => <String>[]),
-        [
-          {'x'},
-        ],
-      );
+      expect(maximalCliques(['x'], (_) => <String>[]), [
+        {'x'},
+      ]);
     });
 
     test('ignores self loops and neighbors outside the nodes', () {

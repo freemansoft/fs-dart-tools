@@ -75,10 +75,7 @@ import 'package:fs_graphs/src/path_search.dart';
 
   final component = _componentOf(0, adjacent);
   if (component.length < count) {
-    return (
-      weight: 0,
-      side: {for (final i in component) originals[i]},
-    );
+    return (weight: 0, side: {for (final i in component) originals[i]});
   }
 
   // groups[i] lists the original nodes merged into node i so far.
@@ -106,10 +103,7 @@ import 'package:fs_graphs/src/path_search.dart';
     active.remove(last);
   }
 
-  return (
-    weight: bestWeight,
-    side: {for (final i in bestSide) originals[i]},
-  );
+  return (weight: bestWeight, side: {for (final i in bestSide) originals[i]});
 }
 
 /// [minimumCut] for a graph where every edge has weight 1.
@@ -159,9 +153,8 @@ Set<int> _componentOf(int start, List<Map<int, int>> adjacent) {
   }
   // Each entry is (connection to the added nodes, node). Entries are never
   // updated in place; a stale one is skipped when its key is out of date.
-  final queue = HeapPriorityQueue<(int, int)>(
-    (a, b) => b.$1.compareTo(a.$1),
-  )..add((0, active.first));
+  final queue = HeapPriorityQueue<(int, int)>((a, b) => b.$1.compareTo(a.$1))
+    ..add((0, active.first));
   var previous = -1;
   var last = -1;
   var cutWeight = 0;

@@ -24,12 +24,7 @@ typedef WeightedEdges<T> = Iterable<(T, int)> Function(T node);
 /// [predecessorsOf]. That supports questions like "how many tiles are on any
 /// best path" without running the search again.
 class PathSearchResult<T extends Object> {
-  new _(
-    this.starts,
-    this._settled,
-    this._predecessors,
-    this.goals,
-  );
+  new _(this.starts, this._settled, this._predecessors, this.goals);
 
   /// The nodes the search started from. Each has distance 0.
   final Set<T> starts;
@@ -188,14 +183,13 @@ PathSearchResult<T> dijkstra<T extends Object>(
   WeightedEdges<T> edges, {
   bool Function(T node)? isGoal,
   int? maxDistance,
-}) =>
-    aStar(
-      starts,
-      edges,
-      heuristic: (_) => 0,
-      isGoal: isGoal,
-      maxDistance: maxDistance,
-    );
+}) => aStar(
+  starts,
+  edges,
+  heuristic: (_) => 0,
+  isGoal: isGoal,
+  maxDistance: maxDistance,
+);
 
 /// A* search: Dijkstra guided by an estimate of the remaining cost.
 ///

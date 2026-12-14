@@ -17,14 +17,17 @@ Run from inside a package directory (`packages/graphs` or `packages/network`):
 
 ```bash
 fvm dart pub get
+fvm dart format .
 fvm dart analyze
 fvm dart test
 ```
 
 ## Conventions
 
+- Code is formatted with `fvm dart format .`; CI fails on unformatted files.
 - Lints come from `very_good_analysis`; `fvm dart analyze` must report no issues.
-  CI (`.github/workflows/ci.yml`) runs `dart analyze --fatal-infos` and `dart test`
+  CI (`.github/workflows/ci.yml`) runs `dart format --set-exit-if-changed`,
+  `dart analyze --fatal-infos` and `dart test`
   for every package, using the Flutter version from `.fvmrc`. Add new packages
   to its matrix.
 - Every public API is documented (`public_member_api_docs` is on in `graphs`).

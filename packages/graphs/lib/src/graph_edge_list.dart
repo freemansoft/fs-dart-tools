@@ -53,19 +53,20 @@ class DirectedGraphEdgeList<N, T> {
   Iterable<DirectedGraphEdge<N, T>> edgesTo(
     GraphNode<N> aNode,
     GraphNode<N> bNode,
-  ) =>
-      edges
-          .map((e) => e.from == aNode && e.to == bNode ? e : null)
-          .nonNulls
-          .toSet();
+  ) => edges
+      .map((e) => e.from == aNode && e.to == bNode ? e : null)
+      .nonNulls
+      .toSet();
 
   @override
   String toString() {
     final returnBuffer = StringBuffer();
     for (final element in edges) {
-      returnBuffer.writeln(' ${_fixedWidthString(element.from)} '
-          '${_fixedWidthString(element.to)} '
-          '${_fixedWidthString(element.data.toString())} ');
+      returnBuffer.writeln(
+        ' ${_fixedWidthString(element.from)} '
+        '${_fixedWidthString(element.to)} '
+        '${_fixedWidthString(element.data.toString())} ',
+      );
     }
 
     return returnBuffer.toString();
@@ -123,17 +124,15 @@ class UndirectedGraphEdgeList<N, T> {
         (e) => (e.from == aNode)
             ? e.to
             : (e.to == aNode)
-                ? e.from
-                : null,
+            ? e.from
+            : null,
       )
       .nonNulls
       .toSet();
 
   /// Returns all edges next to [aNode] undirected, in any relationship
   Iterable<UndirectedGraphEdge<N, T>> edgesAdjacent(GraphNode<N> aNode) => edges
-      .map(
-        (e) => (e.from == aNode) || (e.to == aNode) ? e : null,
-      )
+      .map((e) => (e.from == aNode) || (e.to == aNode) ? e : null)
       .nonNulls
       .toSet();
 
@@ -141,16 +140,16 @@ class UndirectedGraphEdgeList<N, T> {
   Iterable<UndirectedGraphEdge<N, T>> edgesBetween(
     GraphNode<N> aNode,
     GraphNode<N> bNode,
-  ) =>
-      edges
-          .map(
-            (e) => (e.from == aNode && e.to == bNode) ||
-                    (e.from == bNode && e.to == aNode)
-                ? e
-                : null,
-          )
-          .nonNulls
-          .toSet();
+  ) => edges
+      .map(
+        (e) =>
+            (e.from == aNode && e.to == bNode) ||
+                (e.from == bNode && e.to == aNode)
+            ? e
+            : null,
+      )
+      .nonNulls
+      .toSet();
 
   @override
   String toString() => edges.toString();
