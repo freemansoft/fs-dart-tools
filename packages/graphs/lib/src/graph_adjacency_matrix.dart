@@ -25,9 +25,7 @@ class AdjacencyMatrix<N, T> {
   /// Using [MatrixEdgeDef] because it gives us the three parts we need
   /// 'from', 'to' and 'edge' data in a single object.
   ///
-  new(
-    Set<MatrixEdgeDef<N, T>> edges,
-  ) {
+  new(Set<MatrixEdgeDef<N, T>> edges) {
     edgeMatrix = _mergeEdges<N, T>(
       edges: edges,
       nodeToIndex: nodeMap,
@@ -70,7 +68,8 @@ class AdjacencyMatrix<N, T> {
     // Walk all the _to_ relationships looking for non null
     final forwardNodes = Iterable<N?>.generate(
       nodeMap.length,
-      (index) => (edgeMatrix[_calculateLocationFromRank(
+      (index) =>
+          (edgeMatrix[_calculateLocationFromRank(
                 fromRank: rank,
                 toRank: index,
                 rankSize: nodeMap.length,
@@ -95,7 +94,8 @@ class AdjacencyMatrix<N, T> {
     // Walk all the _to_ relationships looking for non null
     final backwardsNodes = Iterable<N?>.generate(
       nodeMap.length,
-      (index) => (edgeMatrix[_calculateLocationFromRank(
+      (index) =>
+          (edgeMatrix[_calculateLocationFromRank(
                 fromRank: index,
                 toRank: rank,
                 rankSize: nodeMap.length,
@@ -111,10 +111,7 @@ class AdjacencyMatrix<N, T> {
 
   /// Returns the directed edges from [aNode] to [bNode]
   /// Iteration should only contain one  or zero items at this time
-  Iterable<T> edgesTo(
-    N aNode,
-    N bNode,
-  ) {
+  Iterable<T> edgesTo(N aNode, N bNode) {
     if (!nodeMap.containsKey(aNode) || !nodeMap.containsKey(bNode)) {
       // return nothing if the node isn't in the graph
       return Iterable<T>.empty();
@@ -134,10 +131,7 @@ class AdjacencyMatrix<N, T> {
 
   /// Returns edges between [aNode] and [bNode] undirected, in any relationship
   /// Iteration should only contain two, one or zero items at this time
-  Iterable<T> edgesBetween(
-    N aNode,
-    N bNode,
-  ) {
+  Iterable<T> edgesBetween(N aNode, N bNode) {
     if (!nodeMap.containsKey(aNode) || !nodeMap.containsKey(bNode)) {
       // return nothing if the node isn't in the graph
       return Iterable<T>.empty();
@@ -173,16 +167,15 @@ class AdjacencyMatrix<N, T> {
       result.write('[');
       result.write('"${_fixedWidthString(rankMap[i]!)}", ');
       for (var j = 0; j < nodeMap.length; j++) {
-        final edgeValue = edgeMatrix[_calculateLocationFromRank(
-          fromRank: i,
-          toRank: j,
-          rankSize: nodeMap.length,
-        )];
+        final edgeValue =
+            edgeMatrix[_calculateLocationFromRank(
+              fromRank: i,
+              toRank: j,
+              rankSize: nodeMap.length,
+            )];
         (edgeValue == null)
             ? result.write(' ${_fixedWidthString('')} , ')
-            : result.write(
-                '"${_fixedWidthString(edgeValue)}", ',
-              );
+            : result.write('"${_fixedWidthString(edgeValue)}", ');
       }
       result.writeln('],');
     }
@@ -221,47 +214,51 @@ List<T?> _mergeEdges<N, T>({
   );
   // rankMap is nodeMap inverted
   indexToNode.clear();
-  indexToNode
-      .addEntries(nodeToIndex.entries.map((e) => MapEntry(e.value, e.key)));
+  indexToNode.addEntries(
+    nodeToIndex.entries.map((e) => MapEntry(e.value, e.key)),
+  );
 
   // create the empty matrix
-  final List<T?> edgeMatrix =
-      List.filled(nodeToIndex.length * nodeToIndex.length, null);
+  final List<T?> edgeMatrix = List.filled(
+    nodeToIndex.length * nodeToIndex.length,
+    null,
+  );
   // copy the old matrix into it
   for (int fromRank = 0; fromRank < oldNumNodes; fromRank++) {
     for (int toRank = 0; toRank < oldNumNodes; toRank++) {
       edgeMatrix[_calculateLocationFromRank(
-        fromRank: fromRank,
-        toRank: toRank,
-        rankSize: nodeToIndex.length,
-      )] = existingEdges[_calculateLocationFromRank(
-        fromRank: fromRank,
-        toRank: toRank,
-        rankSize: oldNumNodes,
-      )];
+            fromRank: fromRank,
+            toRank: toRank,
+            rankSize: nodeToIndex.length,
+          )] =
+          existingEdges[_calculateLocationFromRank(
+            fromRank: fromRank,
+            toRank: toRank,
+            rankSize: oldNumNodes,
+          )];
     }
   }
 
   // fill adjacency matrix with the new edges
   // ignore: avoid_function_literals_in_foreach_calls
-  edges.forEach(
-    (e) {
-      if (e.to != null) {
-        edgeMatrix[_calculateLocationFromRank(
-          fromRank: nodeToIndex[e.from]!,
-          toRank: nodeToIndex[e.to]!,
-          rankSize: nodeToIndex.length,
-        )] = e.edgeData;
-        if (!e.directed) {
-          edgeMatrix[_calculateLocationFromRank(
-            fromRank: nodeToIndex[e.to]!,
-            toRank: nodeToIndex[e.from]!,
+  edges.forEach((e) {
+    if (e.to != null) {
+      edgeMatrix[_calculateLocationFromRank(
+            fromRank: nodeToIndex[e.from]!,
+            toRank: nodeToIndex[e.to]!,
             rankSize: nodeToIndex.length,
-          )] = e.edgeData;
-        }
+          )] =
+          e.edgeData;
+      if (!e.directed) {
+        edgeMatrix[_calculateLocationFromRank(
+              fromRank: nodeToIndex[e.to]!,
+              toRank: nodeToIndex[e.from]!,
+              rankSize: nodeToIndex.length,
+            )] =
+            e.edgeData;
       }
-    },
-  );
+    }
+  });
 
   return edgeMatrix;
 }
@@ -273,8 +270,7 @@ int _calculateLocationFromRank({
   required int fromRank,
   required int toRank,
   required int rankSize,
-}) =>
-    fromRank * rankSize + toRank;
+}) => fromRank * rankSize + toRank;
 
 /// Needed a model class for the constructor that accepts a whole graph.
 /// Covering for the fact we don't have Tuples
@@ -285,12 +281,7 @@ int _calculateLocationFromRank({
 ///
 class MatrixEdgeDef<N, T> {
   /// Describes one edge, or one node with no edges when [to] is omitted.
-  new({
-    required this.from,
-    this.to,
-    this.edgeData,
-    this.directed = true,
-  });
+  new({required this.from, this.to, this.edgeData, this.directed = true});
 
   /// The node the edge starts from, or the orphan node being added.
   final N from;

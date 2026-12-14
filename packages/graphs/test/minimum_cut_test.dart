@@ -67,19 +67,12 @@ void main() {
       ]);
       final cut = minimumCut(graph.keys, (n) => graph[n]!)!;
       expect(cut.weight, 4);
-      expect(
-        cut.side,
-        anyOf(equals({1, 2, 5, 6}), equals({3, 4, 7, 8})),
-      );
+      expect(cut.side, anyOf(equals({1, 2, 5, 6}), equals({3, 4, 7, 8})));
     });
 
     test('adds the weights of parallel edges', () {
       // a-b twice (1 + 1) is cheaper to cut than b-c once (3).
-      final graph = weighted([
-        ('a', 'b', 1),
-        ('a', 'b', 1),
-        ('b', 'c', 3),
-      ]);
+      final graph = weighted([('a', 'b', 1), ('a', 'b', 1), ('b', 'c', 3)]);
       final cut = minimumCut(graph.keys, (n) => graph[n]!)!;
       expect(cut.weight, 2);
       expect(cut.side, anyOf(equals({'a'}), equals({'b', 'c'})));
@@ -96,10 +89,7 @@ void main() {
     });
 
     test('returns weight 0 and one component for a disconnected graph', () {
-      final graph = weighted([
-        ('a', 'b', 4),
-        ('c', 'd', 4),
-      ]);
+      final graph = weighted([('a', 'b', 4), ('c', 'd', 4)]);
       final cut = minimumCut(graph.keys, (n) => graph[n]!)!;
       expect(cut.weight, 0);
       expect(cut.side, anyOf(equals({'a', 'b'}), equals({'c', 'd'})));

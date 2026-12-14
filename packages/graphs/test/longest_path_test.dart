@@ -85,10 +85,10 @@ void main() {
         'z': ['y', 'b'],
         'b': ['x', 'z'],
       };
-      final contracted = contractGraph(
-        ['a', 'b'],
-        (n) => neighbors[n]!.map((m) => (m, 1)),
-      );
+      final contracted = contractGraph([
+        'a',
+        'b',
+      ], (n) => neighbors[n]!.map((m) => (m, 1)));
       expect(contracted, {
         'a': {'b': 2},
         'b': {'a': 2},

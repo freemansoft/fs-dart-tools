@@ -30,13 +30,9 @@ void main() {
 
   print('Directed graph: $graphDirected');
 
-  print(
-    'Directed: $nodeB next to ${graphDirected.nodesNextTo(nodeB)}',
-  );
+  print('Directed: $nodeB next to ${graphDirected.nodesNextTo(nodeB)}');
 
-  print(
-    'Directed: edges leaving $nodeB : ${graphDirected.edgesNextTo(nodeB)}',
-  );
+  print('Directed: edges leaving $nodeB : ${graphDirected.edgesNextTo(nodeB)}');
 
   final components = stronglyConnectedComponents<GraphNode<int>>(
     nodes,

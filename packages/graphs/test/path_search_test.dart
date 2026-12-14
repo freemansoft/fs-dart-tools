@@ -161,10 +161,10 @@ void main() {
     });
 
     test('handles zero cost edges between starts', () {
-      final result = dijkstra(
-        ['A', 'B'],
-        (n) => n == 'A' ? [('B', 0)] : const [],
-      );
+      final result = dijkstra([
+        'A',
+        'B',
+      ], (n) => n == 'A' ? [('B', 0)] : const []);
       expect(result.distanceTo('B'), 0);
       expect(result.pathTo('B'), ['B']);
     });
@@ -186,11 +186,7 @@ void main() {
     });
 
     test('respects maxDistance', () {
-      final result = dijkstra(
-        [0],
-        (n) => [(n + 1, 3)],
-        maxDistance: 7,
-      );
+      final result = dijkstra([0], (n) => [(n + 1, 3)], maxDistance: 7);
       expect(result.distances.keys, unorderedEquals([0, 1, 2]));
     });
 

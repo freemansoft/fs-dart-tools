@@ -31,8 +31,11 @@ List<Set<T>> maximalCliques<T extends Object>(
     }
     // Pick the pivot with the most neighbors among the candidates, so the
     // fewest branches have to be explored.
-    final pivot = candidates.followedBy(excluded).reduce(
-          (a, b) => adjacent[a]!.intersection(candidates).length >=
+    final pivot = candidates
+        .followedBy(excluded)
+        .reduce(
+          (a, b) =>
+              adjacent[a]!.intersection(candidates).length >=
                   adjacent[b]!.intersection(candidates).length
               ? a
               : b,
